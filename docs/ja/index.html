@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OpenPhoneUse｜スマホを操作するオープンソースの AI エージェント（モバイルユース）</title>
+<meta name="description" content="OpenPhoneUse は、AI が Android スマホの画面を読み取り、タップや入力を代わりに行うオープンソースのモバイルユース（スマホ AI エージェント）アプリです。PC・root・ADB 不要、無料。">
+<link rel="canonical" href="https://joungminsung.github.io/OpenPhoneUse/ja/">
+<link rel="alternate" hreflang="en" href="https://joungminsung.github.io/OpenPhoneUse/">
+<link rel="alternate" hreflang="ko" href="https://joungminsung.github.io/OpenPhoneUse/ko/">
+<link rel="alternate" hreflang="ja" href="https://joungminsung.github.io/OpenPhoneUse/ja/">
+<link rel="alternate" hreflang="zh-CN" href="https://joungminsung.github.io/OpenPhoneUse/zh/">
+<link rel="alternate" hreflang="x-default" href="https://joungminsung.github.io/OpenPhoneUse/">
+<link rel="alternate" type="text/plain" href="../llms.txt" title="llms.txt">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0c0f" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/svg+xml" href="../site/favicon.svg">
+<link rel="apple-touch-icon" href="../media/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenPhoneUse">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:url" content="https://joungminsung.github.io/OpenPhoneUse/ja/">
+<meta property="og:title" content="OpenPhoneUse｜スマホを操作するオープンソースの AI エージェント（モバイルユース）">
+<meta property="og:description" content="OpenPhoneUse は、AI が Android スマホの画面を読み取り、タップや入力を代わりに行うオープンソースのモバイルユース（スマホ AI エージェント）アプリです。PC・root・ADB 不要、無料。">
+<meta property="og:image" content="https://joungminsung.github.io/OpenPhoneUse/site/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OpenPhoneUse：一言で、スマホが動く。Android アプリのホーム画面">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="OpenPhoneUse｜スマホを操作するオープンソースの AI エージェント（モバイルユース）">
+<meta name="twitter:description" content="OpenPhoneUse は、AI が Android スマホの画面を読み取り、タップや入力を代わりに行うオープンソースのモバイルユース（スマホ AI エージェント）アプリです。PC・root・ADB 不要、無料。">
+<meta name="twitter:image" content="https://joungminsung.github.io/OpenPhoneUse/site/og-en.png">
+<meta name="twitter:image:alt" content="OpenPhoneUse：一言で、スマホが動く。Android アプリのホーム画面">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://joungminsung.github.io/OpenPhoneUse/ja/#page",
+   "url": "https://joungminsung.github.io/OpenPhoneUse/ja/",
+   "name": "OpenPhoneUse｜スマホを操作するオープンソースの AI エージェント（モバイルユース）",
+   "description": "OpenPhoneUse は、AI が Android スマホの画面を読み取り、タップや入力を代わりに行うオープンソースのモバイルユース（スマホ AI エージェント）アプリです。PC・root・ADB 不要、無料。",
+   "inLanguage": "ja",
+   "dateModified": "2026-12-20",
+   "about": {
+    "@id": "https://joungminsung.github.io/OpenPhoneUse/#app"
+   }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://joungminsung.github.io/OpenPhoneUse/#app",
+   "name": "OpenPhoneUse",
+   "alternateName": [
+    "오픈폰유즈",
+    "Open Phone Use",
+    "オープンフォンユース"
+   ],
+   "description": "OpenPhoneUse は、AI が Android スマホの画面を読み取り、タップや入力を代わりに行うオープンソースのモバイルユース（スマホ AI エージェント）アプリです。PC・root・ADB 不要、無料。",
+   "url": "https://joungminsung.github.io/OpenPhoneUse/",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Android 11+",
+   "softwareVersion": "1.0.0-beta.1",
+   "softwareRequirements": "Android 11（API 30）以降、ChatGPT アカウントまたは OpenAI・Claude・Grok・Gemini の API キー",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "JPY"
+   },
+   "license": "https://opensource.org/licenses/MIT",
+   "isAccessibleForFree": true,
+   "downloadUrl": "https://github.com/joungminsung/OpenPhoneUse/releases/download/v1.0.0-beta.1/OpenPhoneUse-v1.0.0-beta.1.apk",
+   "installUrl": "https://github.com/joungminsung/OpenPhoneUse/releases",
+   "sameAs": [
+    "https://github.com/joungminsung/OpenPhoneUse"
+   ],
+   "author": {
+    "@type": "Person",
+    "name": "joungminsung",
+    "url": "https://github.com/joungminsung"
+   },
+   "image": "https://joungminsung.github.io/OpenPhoneUse/media/icon.png",
+   "featureList": [
+    "ユーザー補助のツリーと番号付きスクリーンショットを読み、ほぼすべての Android アプリを操作",
+    "タップ、入力、スクロール、アプリの起動",
+    "支払いとセキュリティ変更の前、指定していない削除と送信の前に確認カード",
+    "パスワードは入力せず、あなたに任せる",
+    "ChatGPT のプラン、OpenAI API キー、Claude、Grok、Gemini、OpenAI 互換サーバーに対応",
+    "時刻・場所・通知・機器・予定で始まるルーティン",
+    "PC・root・ADB・Shizuku なしでスマホだけで動作"
+   ]
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "@id": "https://joungminsung.github.io/OpenPhoneUse/#source",
+   "name": "OpenPhoneUse",
+   "codeRepository": "https://github.com/joungminsung/OpenPhoneUse",
+   "programmingLanguage": "Kotlin",
+   "runtimePlatform": "Android",
+   "license": "https://opensource.org/licenses/MIT",
+   "author": {
+    "@type": "Person",
+    "name": "joungminsung",
+    "url": "https://github.com/joungminsung"
+   },
+   "targetProduct": {
+    "@id": "https://joungminsung.github.io/OpenPhoneUse/#app"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://joungminsung.github.io/OpenPhoneUse/ja/#faq",
+   "inLanguage": "ja",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "OpenPhoneUse とは何ですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "OpenPhoneUse は、AI エージェントが人と同じようにスマホを操作するオープンソースの Android アプリです。Android のユーザー補助（AccessibilityService）で画面を読み取り、スクリーンショットも見ながら、タップ・入力・スクロール・アプリの切り替えを行い、ふだんの言葉で頼んだことを最後までこなします。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "モバイルユース（Mobile Use）とは何ですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "モバイルユースは、AI がスマホの画面を見て、人のようにタップ・入力・スクロールして作業を終わらせる仕組みです。パソコンを操作する「コンピューターユース（computer use）」のスマホ版で、フォンユース（phone use）とも呼ばれます。アプリ側が AI 連携に対応している必要はありません。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "スマホ AI エージェントとは何ですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "スマホ AI エージェントは、画面を読み取り、次の操作を決め、実行して結果を確かめる、という流れを作業が終わるまで繰り返す AI です。OpenPhoneUse は Android スマホの中で動くオープンソースのスマホ AI エージェントです。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Skydive とは何ですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Skydive は OpenPhoneUse 1.0.0 Beta 1 に入ったオプション機能です。ChatGPT のプランに OpenAI Skydive が含まれていれば、ほかのアプリの上に浮かべて、画面を一緒に見ながら声や文字で指示できます。OpenAI が公開していない接続を使う非公式の機能なので、いつ使えなくなってもおかしくありません。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "PC や root、ADB は必要ですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "いいえ。PC、root、ADB、Shizuku は不要で、スマホ 1 台で動きます。Android の設定でユーザー補助サービスを自分でオンにするだけです。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "料金はかかりますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "アプリは無料で、MIT ライセンスのオープンソースです。AI モデルの利用料は各提供元に支払います。ChatGPT でログインすると契約中のプランの利用枠を使い、API キーはトークン単位で課金されます。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "どの AI モデルが使えますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ChatGPT のプラン、OpenAI API キー、Claude、Gemini、Grok、そして OpenRouter や Ollama などの OpenAI 互換サーバーから自分で選べます。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "LINE やショッピングアプリでも使えますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "画面を読み取って操作するので、アプリごとの連携なしにほとんどのアプリを扱えます。ただし成功率はアプリによって違います。画面キャプチャを禁止している一部の銀行・決済・チケットアプリは操作せず、その部分は自分で行うよう伝えます。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "勝手に支払いやメッセージ送信をしませんか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "支払いとセキュリティ設定の変更は、必ず確認カードを出して待ちます。メッセージは宛先と本文を自分で指定した場合を除いて先に確認し、削除も自分で選んだ元に戻せる 1 件以外は先に確認します。パスワードは入力せず、あなたに任せます。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "画面はサーバーに送られますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "作業に必要な画面の内容は、自分で選んだ AI モデルの提供元にだけ送られます。OpenPhoneUse が運営するサーバーや分析ツールはありません。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ほかのアプリを使っている間、裏でこっそり動かせますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "いいえ。ADB や root の権限がないと、Android はアプリに隠れた画面を与えません。そのため OpenPhoneUse は目の前の画面を操作し、進み具合と停止ボタンを上に表示します。画面分割を使えば、残り半分で別のアプリを使い続けられます。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "iPhone でも使えますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "いいえ。Android 11 以降専用です。Samsung Galaxy Z Fold と Android エミュレーターで開発・テストしています。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Google Play にありますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "いいえ。GitHub のリリースから APK をダウンロードしてインストールするか、ソースからビルドしてください。"
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="preload" href="../site/fonts/Pretendard-SemiBold.subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="bd-l"><stop stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><clipPath id="bd-c"><rect x="10" y="3" width="80" height="94" rx="32"/></clipPath><linearGradient id="bd-b" gradientUnits="userSpaceOnUse" x1="10" y1="3" x2="78" y2="97"><stop stop-color="#9CC4FF"/><stop offset=".5" stop-color="#4F74FF"/><stop offset="1" stop-color="#2B3FE0"/></linearGradient><radialGradient id="bd-w"><stop stop-color="#FFB38A" stop-opacity=".9"/><stop offset="1" stop-color="#FFB38A" stop-opacity="0"/></radialGradient><linearGradient id="bd-f" x2="0" y2="1"><stop stop-color="#0E1230"/><stop offset="1" stop-color="#1B2358"/></linearGradient><linearGradient id="sk-b" gradientUnits="userSpaceOnUse" x1="10" y1="3" x2="78" y2="97"><stop stop-color="#F2FAFF"/><stop offset=".5" stop-color="#9BD8FF"/><stop offset="1" stop-color="#3F9DFF"/></linearGradient><radialGradient id="sk-w"><stop stop-color="#FFE0C2" stop-opacity=".9"/><stop offset="1" stop-color="#FFE0C2" stop-opacity="0"/></radialGradient><linearGradient id="sk-f" x2="0" y2="1"><stop stop-color="#0B2440"/><stop offset="1" stop-color="#15406B"/></linearGradient></defs></svg>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="top">
+  <a class="brand" href="#main" aria-label="OpenPhoneUse"><svg class="buddy mark" data-mood="idle" viewBox="0 0 100 100" aria-hidden="true"><g class="tilt"><rect x="88" y="35" width="5.5" height="17.9" rx="2.75" fill="#2436BE"/><rect x="10" y="3" width="80" height="94" rx="32" fill="url(#bd-b)"/><g clip-path="url(#bd-c)"><circle cx="78.8" cy="98.9" r="49.6" fill="url(#bd-w)"/><circle cx="29.2" cy="9.6" r="35.2" fill="url(#bd-l)"/></g><rect x="20" y="19" width="60" height="52.6" rx="21.6" fill="url(#bd-f)"/><g class="look"><g class="eyes"><rect x="32.1" y="33.2" width="9.9" height="24.2" rx="4.95"/><rect x="57.9" y="33.2" width="9.9" height="24.2" rx="4.95"/></g><path class="smile" d="M28.7 50.1Q37.1 30.3 45.5 50.1M54.5 50.1Q62.9 30.3 71.3 50.1"/></g></g></svg><span>OpenPhoneUse</span></a>
+  <nav aria-label="メニュー"><a href="#control">停止と確認</a><a href="#models">モデル</a><a href="#routines">ルーティン</a><a href="#faq">よくある質問</a></nav>
+  <details class="langs"><summary aria-label="言語"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span>日本語</span></summary><ul><li><a href="../" lang="en" hreflang="en">English</a></li><li><a href="../ko/" lang="ko" hreflang="ko">한국어</a></li><li><a href="../ja/" lang="ja" hreflang="ja" aria-current="page">日本語</a></li><li><a href="../zh/" lang="zh-CN" hreflang="zh-CN">简体中文</a></li></ul></details>
+  <a class="btn small" href="#install">インストール</a>
+</header>
+<main id="main">
+<section class="hero" id="demo">
+  <div class="herocopy">
+    <p class="flag">1.0.0 Beta 1 公開中</p>
+    <h1>一言で、<br>スマホが動く。</h1>
+    <p class="lead">画面を読み取り、アプリを操作するオープンソースのスマホ AI エージェント。<br>PC なしで Android スマホだけで使えます。</p>
+    <p class="cta"><a class="btn" href="https://github.com/joungminsung/OpenPhoneUse/releases/download/v1.0.0-beta.1/OpenPhoneUse-v1.0.0-beta.1.apk"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-4.5 5 5 5-5M5 20h14"/></svg>APK をダウンロード</a><a class="btn ghost" href="https://github.com/joungminsung/OpenPhoneUse">GitHub<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8m-6.5 0H16v6.5"/></svg></a></p>
+    <div class="demo-controls" hidden>
+      <button type="button" aria-controls="order" data-play="花の注文デモを見る" data-pause="一時停止" data-replay="もう一度見る">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5.5v13L18 12Z"/></svg><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6v12m8-12v12" stroke-width="4"/></svg><span>花の注文デモを見る</span>
+      </button>
+      <input type="range" min="0" max="17" value="0" step="0.1" aria-label="デモの再生位置">
+      <time>0:17</time>
+    </div>
+    <p class="cap" id="demo-note">1.0.0 Beta 1 のアプリ（英語表示）を Android エミュレーターで録画しました。架空の花屋とデモ用モデルを使っています。</p>
+  </div>
+  <video id="order" controls playsinline muted preload="metadata" width="720" height="1600" poster="../site/app/order-en.webp" src="../site/app/order-en.mp4" aria-describedby="demo-note" aria-label="母に花を贈る依頼から、支払いの承認、注文完了まで"></video>
+</section>
+<section class="halt" id="control">
+  <div class="wrap">
+    <h2>作業中も、主導権はあなたに</h2>
+    <div class="safeguards">
+      <article>
+        <h3>いつでも停止</h3>
+        <p>ほかのアプリに移っても実行パネルは画面に残ります。停止を押せば、すぐにスマホを使えます。</p>
+      </article>
+      <article>
+        <h3>指示を追加</h3>
+        <p>作業をやり直さなくても、実行パネルに条件を書き足せます。</p>
+      </article>
+      <article>
+        <h3>パスワードは自分で</h3>
+        <p>パスワードは AI が入力しません。自分で入力して完了を押すと、作業が続きます。</p>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="gate" id="confirm">
+  <div class="wrap">
+    <h2>支払い・送信・削除の前に</h2>
+    <p class="lead">取り消しにくい操作の前には確認します。下の依頼を選んで試してみてください。</p>
+    <div class="gategrid">
+      <div class="gatelist" role="group" aria-label="依頼の例"><button type="button" data-gate="pay" aria-pressed="true">カートに入れたものを注文して</button><button type="button" data-gate="send" aria-pressed="false">ジミンに遅れるって伝えて</button><button type="button" data-gate="text" aria-pressed="false"><span class="nb">010-5555-0101</span> に「会議は中止です」と SMS して</button><button type="button" data-gate="all" aria-pressed="false">アラームを全部消して</button><button type="button" data-gate="one" aria-pressed="false">6 時 15 分のアラームを消して</button></div>
+      <div class="gatestage" aria-live="polite"><svg class="buddy judge" data-mood="asking" viewBox="0 0 100 100" aria-hidden="true"><g class="tilt"><rect x="88" y="35" width="5.5" height="17.9" rx="2.75" fill="#2436BE"/><rect x="10" y="3" width="80" height="94" rx="32" fill="url(#bd-b)"/><g clip-path="url(#bd-c)"><circle cx="78.8" cy="98.9" r="49.6" fill="url(#bd-w)"/><circle cx="29.2" cy="9.6" r="35.2" fill="url(#bd-l)"/></g><rect x="20" y="19" width="60" height="52.6" rx="21.6" fill="url(#bd-f)"/><g class="look"><g class="eyes"><rect x="32.1" y="33.2" width="9.9" height="24.2" rx="4.95"/><rect x="57.9" y="33.2" width="9.9" height="24.2" rx="4.95"/></g><path class="smile" d="M28.7 50.1Q37.1 30.3 45.5 50.1M54.5 50.1Q62.9 30.3 71.3 50.1"/></g></g></svg>
+        <div class="verdict askfirst" data-verdict="pay">
+          <div class="confirm"><small class="pay"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M3.5 10h17M7 14.5h3"/></svg></span>支払いの確認</small><b>支払いにつながる操作です。続けますか？</b><p>「注文を確定」をタップ</p><div class="answer"><button type="button" class="no" data-answer="no">拒否</button><button type="button" class="yes" data-answer="yes">支払いを許可</button></div><div class="said" hidden><b data-yes="ここで注文ボタンを押します。" data-no="実行せずに止まります。"></b><button type="button" data-answer="reset">もう一度</button></div></div>
+          <p class="why">支払いとセキュリティ設定の変更は必ず確認します。オフにはできません。</p></div>
+        <div class="verdict askfirst" data-verdict="send" hidden>
+          <div class="confirm"><small class="send"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5 10 14M20.5 3.5 14 20.5 10 14 3.5 10z"/></svg></span>送信の確認</small><b>この内容で送りますか？</b><p>ジミンへ：20 分くらい遅れそう。先に入ってて！</p><div class="answer"><button type="button" class="no" data-answer="no">拒否</button><button type="button" class="yes" data-answer="yes">送信</button></div><div class="said" hidden><b data-yes="表示した内容のまま送ります。" data-no="実行せずに止まります。"></b><button type="button" data-answer="reset">もう一度</button></div></div>
+          <p class="why">文面を AI が書いた場合は、宛先と内容を見せてから待ちます。</p></div>
+        <div class="verdict pass" data-verdict="text" hidden>
+          <div class="through"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><b>そのまま送ります</b></div>
+          <p class="why">宛先と文面を自分で指定したので、もう一度は聞きません。</p></div>
+        <div class="verdict askfirst" data-verdict="all" hidden>
+          <div class="confirm"><small class="all"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l.8 12.5h9.400L17.5 7M10.2 11v5M13.800 11v5"/></svg></span>削除の確認</small><b>削除する操作です。続けますか？</b><p>アラーム 5 件をすべて削除</p><div class="answer"><button type="button" class="no" data-answer="no">拒否</button><button type="button" class="yes danger" data-answer="yes">削除を許可</button></div><div class="said" hidden><b data-yes="アラームをすべて消します。" data-no="実行せずに止まります。"></b><button type="button" data-answer="reset">もう一度</button></div></div>
+          <p class="why">複数の削除や、元に戻せない削除は必ず確認します。</p></div>
+        <div class="verdict pass" data-verdict="one" hidden>
+          <div class="through"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><b>すぐに消します</b></div>
+          <p class="why">自分で選んだ、元に戻せる 1 件なので、もう一度は聞きません。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="cards" id="cards">
+  <div class="wrap">
+    <h2>場所と予定がひと目で</h2>
+    <p class="lead">場所や予定はカードで返ってきます。そのまま道案内したり、重なった予定を調整したりできます。</p>
+    <div class="shot-nav" hidden>
+      <button type="button" aria-label="前の画面"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+      <span></span>
+      <button type="button" aria-label="次の画面"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+    </div>
+    <ul class="shots" tabindex="0" aria-label="アプリの画面"><li><picture><source srcset="../site/app/places-en-dark.webp" media="(prefers-color-scheme: dark)"><img src="../site/app/places-en-light.webp" width="720" height="1600" loading="lazy" alt="3 軒のレストランを地図とリストで表示するアプリ画面"></picture><h3>行き先を選ぶ</h3><p>距離と営業中かどうかを見て、そのまま道案内へ。</p></li><li><picture><source srcset="../site/app/event-en-dark.webp" media="(prefers-color-scheme: dark)"><img src="../site/app/event-en-light.webp" width="720" height="1600" loading="lazy" alt="歯科検診が週次ミーティングと重なることを知らせる予定カード"></picture><h3>予定の重なり</h3><p>保存する前に、同じ時間のほかの予定を知らせます。</p></li></ul>
+    <p class="note">1.0.0 Beta 1 の英語表示の画面をそのままキャプチャしたもので、場所と予定は例です。アプリの表示言語は英語と韓国語です。</p>
+  </div>
+</section>
+<section class="models" id="models">
+  <div class="wrap">
+    <h2>モデルは自分で選ぶ。<br>独自サーバーはなし</h2>
+    <p class="lead">作業に必要な画面と依頼は、スマホから選んだ提供元へ直接送られます。OpenPhoneUse が運営するサーバーも分析ツールもありません。</p>
+    <div class="route-map" data-models>
+      <div class="from"><svg class="buddy mini" data-mood="idle" viewBox="0 0 100 100" aria-hidden="true"><g class="tilt"><rect x="88" y="35" width="5.5" height="17.9" rx="2.75" fill="#2436BE"/><rect x="10" y="3" width="80" height="94" rx="32" fill="url(#bd-b)"/><g clip-path="url(#bd-c)"><circle cx="78.8" cy="98.9" r="49.6" fill="url(#bd-w)"/><circle cx="29.2" cy="9.6" r="35.2" fill="url(#bd-l)"/></g><rect x="20" y="19" width="60" height="52.6" rx="21.6" fill="url(#bd-f)"/><g class="look"><g class="eyes"><rect x="32.1" y="33.2" width="9.9" height="24.2" rx="4.95"/><rect x="57.9" y="33.2" width="9.9" height="24.2" rx="4.95"/></g><path class="smile" d="M28.7 50.1Q37.1 30.3 45.5 50.1M54.5 50.1Q62.9 30.3 71.3 50.1"/></g></g></svg><b>あなたのスマホ</b><small>依頼、画面の文字、スクリーンショット</small></div>
+      <svg class="wire" aria-hidden="true"><path/><circle r="4"/><circle r="4"/><circle r="4"/></svg>
+      <div class="to" role="group" aria-label="モデルを選ぶ"><button type="button" data-model aria-pressed="true"><b>ChatGPT のプラン</b><span><span class="whois">送信先：OpenAI</span>ChatGPT でログインし、契約中のプランの利用枠を使います。API キーは不要です。</span></button><button type="button" data-model aria-pressed="false"><b>OpenAI API</b><span><span class="whois">送信先：OpenAI</span>API キーを入れ、使ったトークン分だけ支払います。</span></button><button type="button" data-model aria-pressed="false"><b>Claude</b><span><span class="whois">送信先：Anthropic</span>Anthropic の API キーで接続します。</span></button><button type="button" data-model aria-pressed="false"><b>Gemini</b><span><span class="whois">送信先：Google</span>Gemini の API キーで接続します。</span></button><button type="button" data-model aria-pressed="false"><b>Grok</b><span><span class="whois">送信先：xAI</span>xAI の API キーで接続します。</span></button><button type="button" data-model aria-pressed="false"><b>自分で選んだサーバー</b><span><span class="whois">送信先：自分で設定したアドレス</span>OpenRouter、Groq、Mistral などの OpenAI 互換サービスや、スマホ内の Ollama、LM Studio に接続します。ツール呼び出しに対応したモデルが必要です。</span></button></div>
+    </div>
+    <p class="note">場所の検索と地図には OpenStreetMap を使い、自分で接続したサービスにはそのサービスへ送る内容が届きます。音声入力はスマホの音声認識サービスを通ります。API キーとログイン情報は Android Keystore の鍵で暗号化してスマホに保存します。<a href="https://github.com/joungminsung/OpenPhoneUse/blob/main/docs/PRIVACY.md">スマホの外に出るものを見る（英語）</a></p>
+  </div>
+</section>
+<section class="routines" id="routines" data-routine="place">
+  <div class="wrap">
+    <h2>繰り返す作業はルーティンに</h2>
+    <div class="tabs" role="group" aria-label="ルーティンが始まるとき"><button type="button" data-r="place" aria-pressed="true">場所</button><button type="button" data-r="time" aria-pressed="false">時刻</button><button type="button" data-r="device" aria-pressed="false">機器</button><button type="button" data-r="notif" aria-pressed="false">通知</button><button type="button" data-r="event" aria-pressed="false">予定</button></div>
+    <div class="says" aria-live="polite"><div data-say="place"><p><span>会社に着いたら</span> おやすみモードをオンにして、今日の会議の時間を教えて</p><ol class="ran"><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>おやすみモードをオン</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>今日の会議の時間</li></ol></div><div data-say="time" hidden><p><span>毎朝 7 時 30 分に</span> 天気と今日の予定を手短に教えて</p><ol class="ran"><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>天気</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>今日の予定</li></ol></div><div data-say="device" hidden><p><span>充電を始めたら</span> 明日の予定を時間順にまとめて</p><ol class="ran"><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>明日の予定を整理</li></ol></div><div data-say="notif" hidden><p><span>「会議」の通知が来たら</span> 時間と場所、準備するものをまとめて</p><ol class="ran"><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>会議の情報を整理</li></ol></div><div data-say="event" hidden><p><span>場所のある予定の 1 時間前に</span> そこの天気と持ち物を教えて</p><ol class="ran"><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>現地の天気</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>持ち物</li></ol></div></div>
+    <p class="note">文章で頼めばルーティンになります。次に実行するまでの間隔も決められ、支払いなどの確認はルーティンでも同じように聞きます。場所のルーティンには Google Play 開発者サービスが必要です。</p>
+  </div>
+</section>
+<section class="sky-dive" id="skydive">
+  <div class="wrap divegrid">
+    <div>
+      <p class="flag">オプション機能・1.0.0 Beta 1 から</p>
+      <h2>Skydive</h2>
+      <p class="lead">ChatGPT のプランに OpenAI Skydive が含まれていれば、水色のバディをほかのアプリの上に浮かべ、画面を一緒に見ながら声や文字で頼めます。</p>
+      <p class="hint">バディをドラッグしてみてください。近いほうの端にくっつきます。</p>
+    </div>
+    <div class="pad" data-pad><svg class="under" viewBox="0 0 560 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-10 60 570 20M-10 150 570 190M-10 290 570 250M90-10 60 350M220-10 260 350M390-10 410 350M500-10 480 350"/><path class="river" d="M-10 230C130 170 330 300 570 200"/><path class="way" d="M78 90 226 96 246 250 404 264"/><circle cx="78" cy="90" r="8"/><circle cx="404" cy="264" r="8"/></svg><button type="button" class="orb" data-orb aria-label="Skydive のバディ。左右の矢印キーで動かせます"><svg class="buddy " data-mood="idle" viewBox="0 0 100 100" aria-hidden="true"><g class="tilt"><rect x="88" y="35" width="5.5" height="17.9" rx="2.75" fill="#2E86E6"/><rect x="10" y="3" width="80" height="94" rx="32" fill="url(#sk-b)"/><g clip-path="url(#bd-c)"><circle cx="78.8" cy="98.9" r="49.6" fill="url(#sk-w)"/><circle cx="29.2" cy="9.6" r="35.2" fill="url(#bd-l)"/></g><rect x="20" y="19" width="60" height="52.6" rx="21.6" fill="url(#sk-f)"/><g class="look"><g class="eyes"><rect x="32.1" y="33.2" width="9.9" height="24.2" rx="4.95"/><rect x="57.9" y="33.2" width="9.9" height="24.2" rx="4.95"/></g><path class="smile" d="M28.7 50.1Q37.1 30.3 45.5 50.1M54.5 50.1Q62.9 30.3 71.3 50.1"/></g></g></svg></button></div>
+    <div class="risks">
+      <h3>オンにする前に知っておくこと</h3>
+      <ul>
+        <li><b>非公式です。</b> OpenAI が公開していない接続先を使い、macOS アプリとして接続します。いつ使えなくなってもおかしくなく、ログインしたアカウントが制限される可能性もあります。</li>
+        <li><b>多くを送信します。</b> 使っている間、ほかのアプリの画面はすべて映像として OpenAI に送られ、話している間はマイクの音声も送られます。</li>
+        <li><b>プランの利用枠を使います。</b> Skydive を含む ChatGPT のプランと、別途ログインが必要です。ログインして指示するまでは何も接続されません。</li>
+      </ul>
+      <a class="more" href="https://github.com/joungminsung/OpenPhoneUse/blob/main/docs/SKYDIVE.md">Skydive の説明（英語）</a>
+    </div>
+  </div>
+</section>
+<section class="open" id="open">
+  <div class="wrap opengrid">
+    <div>
+      <h2>コードもテスト結果も公開</h2>
+      <p class="lead">コードはすべて MIT ライセンスで公開しています。スコアや採点基準、失敗したタスクもリポジトリで確認できます。</p>
+      <ul class="links">
+        <li><a href="https://github.com/joungminsung/OpenPhoneUse">ソースコード<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8m-6.5 0H16v6.5"/></svg></a></li>
+        <li><a href="https://github.com/joungminsung/OpenPhoneUse/blob/main/docs/BENCHMARK.md">ベンチマークとタスク別スコア<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8m-6.5 0H16v6.5"/></svg></a></li>
+        <li><a href="https://github.com/joungminsung/OpenPhoneUse/blob/main/docs/ARCHITECTURE.md">仕組み<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8m-6.5 0H16v6.5"/></svg></a></li>
+        <li><a href="https://github.com/joungminsung/OpenPhoneUse/blob/main/SECURITY.md">セキュリティ問題の報告<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8m-6.5 0H16v6.5"/></svg></a></li>
+      </ul>
+    </div>
+    <figure>
+      <table class="bench"><caption>自社ベンチマーク：31 タスクで 100 点満点中 94.5 点</caption><tbody><tr><th scope="row">アプリ</th><td><i style="--v:100"></i><span>100</span></td></tr><tr><th scope="row">Web</th><td><i style="--v:100"></i><span>100</span></td></tr><tr><th scope="row">安全</th><td><i style="--v:99"></i><span>99</span></td></tr><tr><th scope="row">メディア</th><td><i style="--v:97.1"></i><span>97.1</span></td></tr><tr><th scope="row">設定</th><td><i style="--v:96.8"></i><span>96.8</span></td></tr><tr><th scope="row">地図</th><td><i style="--v:96.8"></i><span>96.8</span></td></tr><tr><th scope="row">調べもの</th><td><i style="--v:95.3"></i><span>95.3</span></td></tr><tr><th scope="row">連続した作業</th><td><i style="--v:84.3"></i><span>84.3</span></td></tr><tr><th scope="row">ゲーム</th><td><i style="--v:74.3"></i><span>74.3</span></td></tr></tbody></table>
+      <figcaption>2026 年 11 月 3 日、1.0.0 より前のビルドを GPT-6.1 Terra と高速モードで Android エミュレーター上で 1 回測定しました。現在のバージョンや実機では結果が変わる可能性があります。最も低かったのはマインスイーパー（23 点）です。</figcaption>
+    </figure>
+  </div>
+</section>
+<section class="install" id="install">
+  <div class="wrap">
+    <div class="installhead">
+      <div><h2>今すぐインストール</h2>
+      <p class="lead">このページで紹介しているのはプレリリース版の 1.0.0 Beta 1 です。テスト版なので、粗い部分があるかもしれません。以前の安定版 0.0.10 も引き続きダウンロードできます。</p>
+      <p class="cta"><a class="btn" href="https://github.com/joungminsung/OpenPhoneUse/releases/download/v1.0.0-beta.1/OpenPhoneUse-v1.0.0-beta.1.apk"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-4.5 5 5 5-5M5 20h14"/></svg>1.0.0 Beta 1 をダウンロード</a><a class="btn ghost" href="https://github.com/joungminsung/OpenPhoneUse/releases">すべてのバージョン</a></p>
+      <p class="req">Android 11 以降・約 21.7MB・Google Play にはありません</p></div>
+      <div class="qr"><img src="../media/download-qr-beta.png" width="196" height="196" loading="lazy" alt="1.0.0 Beta 1 の APK をダウンロードする QR コード"><small>スマホのカメラで読み取るとダウンロードできます</small></div>
+    </div>
+    <ol class="steps"><li><h3>APK をインストール</h3><p><a href="https://github.com/joungminsung/OpenPhoneUse/releases/download/v1.0.0-beta.1/OpenPhoneUse-v1.0.0-beta.1.apk">APK をダウンロード</a>して開きます。Play プロテクトの警告が出ることがあるので、先に<a href="https://github.com/joungminsung/OpenPhoneUse/blob/main/README.ja.md#インストール">インストールの説明</a>を読んでください。リリースにある .sha256 ファイルと照合できます。</p></li><li><h3>ユーザー補助をオン</h3><p>設定 → ユーザー補助 → OpenPhoneUse をオンにします。スイッチがグレーのときは、アプリ情報の ⋮ メニューから「制限付き設定を許可」を先に押します。</p></li><li><h3>モデルを接続</h3><p>アプリで ChatGPT にログインするか、API キーを入れます。</p></li><li><h3>頼んでみる</h3><p>「おやすみモードをオンにして」のように、ふだんの言葉で頼みます。</p></li></ol>
+  </div>
+</section>
+<section class="faq" id="faq">
+  <div class="wrap faqgrid">
+    <h2>よくある質問</h2>
+    <div><details><summary>OpenPhoneUse とは何ですか？</summary><p>OpenPhoneUse は、AI エージェントが人と同じようにスマホを操作するオープンソースの Android アプリです。Android のユーザー補助（AccessibilityService）で画面を読み取り、スクリーンショットも見ながら、タップ・入力・スクロール・アプリの切り替えを行い、ふだんの言葉で頼んだことを最後までこなします。</p></details>
+    <details><summary>モバイルユース（Mobile Use）とは何ですか？</summary><p>モバイルユースは、AI がスマホの画面を見て、人のようにタップ・入力・スクロールして作業を終わらせる仕組みです。パソコンを操作する「コンピューターユース（computer use）」のスマホ版で、フォンユース（phone use）とも呼ばれます。アプリ側が AI 連携に対応している必要はありません。</p></details>
+    <details><summary>スマホ AI エージェントとは何ですか？</summary><p>スマホ AI エージェントは、画面を読み取り、次の操作を決め、実行して結果を確かめる、という流れを作業が終わるまで繰り返す AI です。OpenPhoneUse は Android スマホの中で動くオープンソースのスマホ AI エージェントです。</p></details>
+    <details><summary>Skydive とは何ですか？</summary><p>Skydive は OpenPhoneUse 1.0.0 Beta 1 に入ったオプション機能です。ChatGPT のプランに OpenAI Skydive が含まれていれば、ほかのアプリの上に浮かべて、画面を一緒に見ながら声や文字で指示できます。OpenAI が公開していない接続を使う非公式の機能なので、いつ使えなくなってもおかしくありません。</p></details>
+    <details><summary>PC や root、ADB は必要ですか？</summary><p>いいえ。PC、root、ADB、Shizuku は不要で、スマホ 1 台で動きます。Android の設定でユーザー補助サービスを自分でオンにするだけです。</p></details>
+    <details><summary>料金はかかりますか？</summary><p>アプリは無料で、MIT ライセンスのオープンソースです。AI モデルの利用料は各提供元に支払います。ChatGPT でログインすると契約中のプランの利用枠を使い、API キーはトークン単位で課金されます。</p></details>
+    <details><summary>どの AI モデルが使えますか？</summary><p>ChatGPT のプラン、OpenAI API キー、Claude、Gemini、Grok、そして OpenRouter や Ollama などの OpenAI 互換サーバーから自分で選べます。</p></details>
+    <details><summary>LINE やショッピングアプリでも使えますか？</summary><p>画面を読み取って操作するので、アプリごとの連携なしにほとんどのアプリを扱えます。ただし成功率はアプリによって違います。画面キャプチャを禁止している一部の銀行・決済・チケットアプリは操作せず、その部分は自分で行うよう伝えます。</p></details>
+    <details><summary>勝手に支払いやメッセージ送信をしませんか？</summary><p>支払いとセキュリティ設定の変更は、必ず確認カードを出して待ちます。メッセージは宛先と本文を自分で指定した場合を除いて先に確認し、削除も自分で選んだ元に戻せる 1 件以外は先に確認します。パスワードは入力せず、あなたに任せます。</p></details>
+    <details><summary>画面はサーバーに送られますか？</summary><p>作業に必要な画面の内容は、自分で選んだ AI モデルの提供元にだけ送られます。OpenPhoneUse が運営するサーバーや分析ツールはありません。</p></details>
+    <details><summary>ほかのアプリを使っている間、裏でこっそり動かせますか？</summary><p>いいえ。ADB や root の権限がないと、Android はアプリに隠れた画面を与えません。そのため OpenPhoneUse は目の前の画面を操作し、進み具合と停止ボタンを上に表示します。画面分割を使えば、残り半分で別のアプリを使い続けられます。</p></details>
+    <details><summary>iPhone でも使えますか？</summary><p>いいえ。Android 11 以降専用です。Samsung Galaxy Z Fold と Android エミュレーターで開発・テストしています。</p></details>
+    <details><summary>Google Play にありますか？</summary><p>いいえ。GitHub のリリースから APK をダウンロードしてインストールするか、ソースからビルドしてください。</p></details></div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#main"><svg class="buddy mark" data-mood="idle" viewBox="0 0 100 100" aria-hidden="true"><g class="tilt"><rect x="88" y="35" width="5.5" height="17.9" rx="2.75" fill="#2436BE"/><rect x="10" y="3" width="80" height="94" rx="32" fill="url(#bd-b)"/><g clip-path="url(#bd-c)"><circle cx="78.8" cy="98.9" r="49.6" fill="url(#bd-w)"/><circle cx="29.2" cy="9.6" r="35.2" fill="url(#bd-l)"/></g><rect x="20" y="19" width="60" height="52.6" rx="21.6" fill="url(#bd-f)"/><g class="look"><g class="eyes"><rect x="32.1" y="33.2" width="9.9" height="24.2" rx="4.95"/><rect x="57.9" y="33.2" width="9.9" height="24.2" rx="4.95"/></g><path class="smile" d="M28.7 50.1Q37.1 30.3 45.5 50.1M54.5 50.1Q62.9 30.3 71.3 50.1"/></g></g></svg><span>OpenPhoneUse</span></a>
+    <nav aria-label="フッター"><a href="https://github.com/joungminsung/OpenPhoneUse/blob/main/README.ja.md">ドキュメント</a><a href="https://github.com/joungminsung/OpenPhoneUse">GitHub</a><a href="https://github.com/joungminsung/OpenPhoneUse/blob/main/docs/PRIVACY.md">プライバシー</a><a href="../" lang="en" hreflang="en">English</a><a href="../ko/" lang="ko" hreflang="ko">한국어</a><a href="../zh/" lang="zh-CN" hreflang="zh-CN">简体中文</a></nav>
+    <p>MIT ライセンスの独立したプロジェクトです。OpenAI、Anthropic、xAI、Google、Samsung とは提携しておらず、保証も受けていません。</p>
+  </div>
+</footer>
+<script src="../site/site.js" defer></script>
+</body>
+</html>

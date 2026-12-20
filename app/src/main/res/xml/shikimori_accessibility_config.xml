@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Minimal capability surface (v1.6, reduces payment-app false flags):
+     - Only window-state events: needed to detect a payment app opening
+       so Shikimori can hide herself. No content-change firehose.
+     - canRetrieveWindowContent: required for tap-by-label and typing
+       into the focused field; read on demand only, never in payment apps.
+     - canPerformGestures: required for tap fallback.
+     - NO screenshot capability, NO interactive-windows flag,
+       NO view-id reporting: she does not need them. -->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeWindowStateChanged"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:canPerformGestures="true"
+    android:canRetrieveWindowContent="true"
+    android:notificationTimeout="0"
+    android:description="@string/accessibility_desc" />

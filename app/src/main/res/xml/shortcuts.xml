@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="shikimori_home" android:enabled="true"
+        android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="Shikimori Home"
+        android:shortcutLongLabel="Wake word, bubble, voice and updates">
+        <intent android:action="android.intent.action.VIEW"
+            android:targetPackage="com.shikimori.agent"
+            android:targetClass="com.shikimori.assistant.ShikimoriHomeActivity" />
+        <categories android:name="android.shortcut.conversation" />
+    </shortcut>
+</shortcuts>
