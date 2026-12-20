@@ -97,7 +97,6 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
         </activity>
 
         <service
@@ -240,7 +239,6 @@
         </provider>
 
         <!-- Shikimori Agent module -->
-        <activity android:name="com.shikimori.assistant.ShikimoriHomeActivity" android:exported="false" android:label="Shikimori Home" android:theme="@android:style/Theme.Material.NoActionBar" />
         <activity android:name="com.shikimori.assistant.VoiceActivity" android:exported="false" android:excludeFromRecents="true" android:theme="@android:style/Theme.Translucent.NoTitleBar" />
         <activity android:name="com.shikimori.assistant.SettingsActivity" android:exported="false" android:label="Shikimori Voice and Brain" android:theme="@android:style/Theme.Material.NoActionBar" />
         <service android:name="com.shikimori.assistant.BubbleService" android:exported="false" android:foregroundServiceType="specialUse">

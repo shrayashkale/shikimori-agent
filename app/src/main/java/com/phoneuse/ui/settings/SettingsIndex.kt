@@ -4,7 +4,7 @@ import com.phoneuse.i18n.tr
 
 /** Where a setting lives: one of the settings pages, or a board of its own outside them. */
 enum class SettingsDest(val external: Boolean = false) {
-    MAIN, MODELS, PROVIDER, PERMISSIONS, PRIVACY, EXPORT, PHONE_CONTROL, PERSONAL, NOTIFICATIONS, VOICE, DISPLAY, ADVANCED, ABOUT, LICENSES,
+    MAIN, MODELS, PROVIDER, PERMISSIONS, PRIVACY, EXPORT, PHONE_CONTROL, PERSONAL, NOTIFICATIONS, VOICE, DISPLAY, ADVANCED, ABOUT, LICENSES, WAKE,
     MEMORY_BOARD(true), CONNECTORS_BOARD(true), USAGE_BOARD(true), SKYDIVE_SHEET(true),
 }
 
@@ -27,6 +27,7 @@ fun SettingsDest.title(): String = when (this) {
     SettingsDest.CONNECTORS_BOARD -> tr("Connectors", "커넥터")
     SettingsDest.USAGE_BOARD -> tr("Usage", "사용량")
     SettingsDest.SKYDIVE_SHEET -> "Skydive"
+    SettingsDest.WAKE -> "Shikimori"
 }
 
 /**
@@ -57,6 +58,8 @@ object SettingsIndex {
         // Connections
         SettingEntry("connectors", SettingsDest.CONNECTORS_BOARD, "Connectors", "커넥터", listOf("google", "notion", "mcp", "calendar", "캘린더", "gmail")),
         SettingEntry("skydive", SettingsDest.SKYDIVE_SHEET, "Skydive", "Skydive", listOf("floating", "플로팅", "overlay", "스카이다이브")),
+        SettingEntry("shikimori.wake", SettingsDest.WAKE, "Shikimori wake word", "시키모리 호출어", listOf("hey tars", "wake", "always listening", "shikimori", "tars")),
+        SettingEntry("shikimori.skydive", SettingsDest.WAKE, "Skydive (any AI)", "Skydive (모든 AI)", listOf("gemini", "groq", "openrouter", "skydive")),
         // Permissions
         SettingEntry("permissions", SettingsDest.PERMISSIONS, "Permissions", "권한", listOf("revoke", "해제", "허용", "allow", "access", "접근")),
         SettingEntry("perm.ACCESSIBILITY", SettingsDest.PERMISSIONS, "Accessibility service", "접근성 서비스", listOf("accessibility", "접근성", "screen", "화면")),

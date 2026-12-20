@@ -89,7 +89,7 @@ public final class CommandRouter {
             UpdateManager.check(ctx, true, new UpdateManager.CheckCallback() {
                 @Override public void onUpdateAvailable(UpdateManager.Release rel) {
                     speaker.say("Senpai, a new update is available — version " + rel.version + ". Opening the app, tap Update now.");
-                    Intent i = new Intent(ctx, ShikimoriHomeActivity.class);
+                    Intent i = new Intent().setClassName(ctx, "com.phoneuse.ui.MainActivity");
                     i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK
                             | Intent.FLAG_ACTIVITY_CLEAR_TOP);
                     ctx.startActivity(i);

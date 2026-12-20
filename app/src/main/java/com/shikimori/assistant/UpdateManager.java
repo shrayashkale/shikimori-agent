@@ -32,7 +32,7 @@ public final class UpdateManager {
             "https://api.github.com/repos/shrayashkale/shikimori-agent/releases/latest";
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
 
-    /** Last update found (voice command hands off to ShikimoriHomeActivity UI). */
+    /** Last update found (voice command opens the app UI). */
     public static volatile Release pendingRelease;
 
     public static final class Release {

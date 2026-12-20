@@ -58,13 +58,53 @@ public class WakeWordService extends Service {
     private static final String KEY_ENABLED = "wake_word_enabled";
     private static final String KEY_STATUS = "wake_status";
     private static final String KEY_HEARD = "wake_last_heard";
+    private static final String KEY_NAME = "wake_name";
+    public static final String KEY_SKYDIVE_PROVIDER = "skydive_any_ai_provider";
+    public static final String KEY_BUBBLE = "bubble_enabled";
     private static final String CHANNEL = "shikimori_wake";
     private static final int NOTIFICATION_ID = 2;
 
-    /** Wake phrase + optional command after it. Mishears included. */
-    static final Pattern WAKE = Pattern.compile(
-            "\\b(?:hey\\s+|hi\\s+|ok\\s+)?(tars|tarz|tarse|taars|tarsu|shikimori)\\b[\\s,.:;-]*(.*)",
-            Pattern.CASE_INSENSITIVE);
+    /** Wake phrase + optional command. Name is user-settable in
+     *  Settings (default Tars); Shikimori always works as an alias,
+     *  plus common mishears of Tars. */
+    static Pattern wakePattern(Context ctx) {
+        String name = wakeName(ctx).trim().toLowerCase(Locale.ROOT);
+        StringBuilder alt = new StringBuilder("shikimori|tars|tarz|tarse|taars|tarsu");
+        if (!name.isEmpty() && !name.equals("tars") && !name.equals("shikimori")) {
+            alt.insert(0, Pattern.quote(name) + "|");
+        }
+        return Pattern.compile(
+                "\\b(?:hey\\s+|hi\\s+|ok\\s+)?(" + alt + ")\\b[\\s,.:;-]*(.*)",
+                Pattern.CASE_INSENSITIVE);
+    }
+
+    public static String wakeName(Context ctx) {
+        String n = prefs(ctx).getString(KEY_NAME, "Tars");
+        return n == null || n.trim().isEmpty() ? "Tars" : n.trim();
+    }
+
+    public static void setWakeName(Context ctx, String name) {
+        prefs(ctx).edit().putString(KEY_NAME,
+                name == null || name.trim().isEmpty() ? "Tars" : name.trim()).apply();
+    }
+
+    public static String skydiveProvider(Context ctx) {
+        String v = prefs(ctx).getString(KEY_SKYDIVE_PROVIDER, "Gemini");
+        return v == null ? "Gemini" : v;
+    }
+
+    public static void setSkydiveProvider(Context ctx, String v) {
+        prefs(ctx).edit().putString(KEY_SKYDIVE_PROVIDER, v).apply();
+    }
+
+    public static boolean bubbleEnabled(Context ctx) {
+        return prefs(ctx).getBoolean(KEY_BUBBLE, false); // default OFF
+    }
+
+    public static void setBubbleEnabled(Context ctx, boolean on) {
+        prefs(ctx).edit().putBoolean(KEY_BUBBLE, on).apply();
+        if (on) BubbleService.start(ctx); else BubbleService.stop(ctx);
+    }
 
     private static WakeWordService instance;
     private static volatile String status = "off";
@@ -181,7 +221,7 @@ public class WakeWordService extends Service {
         NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
         nm.createNotificationChannel(new NotificationChannel(
                 CHANNEL, "Shikimori wake word", NotificationManager.IMPORTANCE_LOW));
-        Intent open = new Intent(this, ShikimoriHomeActivity.class);
+        Intent open = new Intent().setClassName(this, "com.phoneuse.ui.MainActivity");
         PendingIntent tap = PendingIntent.getActivity(this, 0, open,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         Notification n = new Notification.Builder(this, CHANNEL)
@@ -250,7 +290,7 @@ public class WakeWordService extends Service {
             if (text == null || text.trim().isEmpty()) return;
             // The moment the wake phrase (or a follow-up command) is
             // heard, the hi-tech overlay pops with live captions.
-            if (WAKE.matcher(text).find()
+            if (wakePattern(this).matcher(text).find()
                     || System.currentTimeMillis() < awaitingCommandUntil) {
                 VoiceOverlay.showListening(WakeWordService.this, null);
                 VoiceOverlay.updateCaption(text);
@@ -431,7 +471,7 @@ public class WakeWordService extends Service {
         if (text.isEmpty()) return false;
         if (ShikimoriAccessibilityService.isPaymentMode()) return false;
 
-        Matcher m = WAKE.matcher(text);
+        Matcher m = wakePattern(this).matcher(text);
         if (m.find()) {
             recordHeard(text);
             String command = m.group(2) == null ? "" : m.group(2).trim();
@@ -457,7 +497,39 @@ public class WakeWordService extends Service {
         return false;   // not for her: stay quiet, keep listening
     }
 
+    /** Complex/multi-step tasks go to the OpenPhoneUse agent loop
+     *  (screen-reading, confirm-before-send/pay preserved upstream);
+     *  simple commands stay local and instant. */
+    private boolean isAgentTask(String command) {
+        String c = command.toLowerCase(Locale.ROOT);
+        if (router != null && router.hasPending()) return false;
+        if (c.contains(" and ") || c.contains(" then ")) return true;
+        String[] verbs = {"text ", "message ", "whatsapp", "edit ", "compare",
+                "find ", "search ", "book ", "order ", "buy ", "download",
+                "make me", "create ", "write ", "send ", "reply", "check my",
+                "play ", "watch ", "open wp", "alight"};
+        for (String v : verbs) if (c.contains(v)) return true;
+        return false;
+    }
+
+    private void routeToAgent(String command) {
+        VoiceOverlay.showReply(this, "On it, senpai.", false);
+        AssistantTts.get(this).speak("On it, senpai.");
+        try {
+            Object result = com.phoneuse.assist.AssistSession.INSTANCE.getSender()
+                    .submit(command, null, false, () -> kotlin.Unit.INSTANCE);
+            if (result instanceof com.phoneuse.assist.SubmitResult.Blocked) {
+                String reason = ((com.phoneuse.assist.SubmitResult.Blocked) result).getReason();
+                VoiceOverlay.showReply(this, reason, false);
+                AssistantTts.get(this).speak("Senpai, " + reason);
+            }
+        } catch (Exception e) {
+            router.handle(command); // never drop his words
+        }
+    }
+
     private void route(String command) {
+        if (isAgentTask(command)) { routeToAgent(command); return; }
         router.handle(command);
         if (router.hasPending()) {
             awaitingCommandUntil = System.currentTimeMillis() + 20000;

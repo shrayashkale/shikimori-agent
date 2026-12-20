@@ -27,14 +27,14 @@ jobs:
         run: |
           APK=$(find app/build/outputs/apk/debug -name "*.apk" | head -1)
           echo "APK=$APK"
-          cp "$APK" shikimori-agent-v2.0.apk
-          ls -la shikimori-agent-v2.0.apk
+          cp "$APK" shikimori-agent-v2.1.apk
+          ls -la shikimori-agent-v2.1.apk
       - uses: actions/upload-artifact@v4
         with:
           name: shikimori-agent-apk
-          path: shikimori-agent-v2.0.apk
-      - name: Publish release v2.0
+          path: shikimori-agent-v2.1.apk
+      - name: Publish release v2.1
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view v2.0 >/dev/null 2>&1 && gh release upload v2.0 shikimori-agent-v2.0.apk --clobber || gh release create v2.0 shikimori-agent-v2.0.apk --title "Shikimori Agent v2.0" --notes "OpenPhoneUse agent loop + Shikimori persona, cloud voice, Hey Tars wake word, bubble, ring overlay, local commands, payment safety, in-app updater. MIT attribution in README."
+          gh release view v2.1 >/dev/null 2>&1 && gh release upload v2.1 shikimori-agent-v2.1.apk --clobber || gh release create v2.1 shikimori-agent-v2.1.apk --title "Shikimori Agent v2.1" --notes "Always-listening wake name in Settings (no Shikimori Home), voice tasks to agent loop, Skydive any-AI mode, payment safety, in-app updater. MIT attribution in README."

@@ -213,6 +213,7 @@ fun SettingsScreen(
             SettingsDest.ADVANCED -> AdvancedPage(settings, back, modifier)
             SettingsDest.ABOUT -> AboutPage(onOpenLicenses = { go(SettingsDest.LICENSES, null) }, back, modifier)
             SettingsDest.LICENSES -> LicensesPage(onBack = back, modifier = modifier)
+            SettingsDest.WAKE -> WakePage(back, modifier)
             else -> Unit
         }
     }
@@ -269,6 +270,7 @@ private fun MainPage(
             Group {
                 NavRow(PuIcons.Plug, tr("Connectors", "커넥터"), null, sub = connectorsSummary.ifEmpty { tr("Google, Notion, MCP servers", "Google, Notion, MCP 서버") }, onClick = { go(SettingsDest.CONNECTORS_BOARD, null) }, first = true)
                 NavRow(null, "Skydive", null, sub = tr("Floats over other apps, by voice or typing", "다른 앱 위에 띄워 말이나 글로 쓰기"), onClick = { go(SettingsDest.SKYDIVE_SHEET, null) })
+                NavRow(PuIcons.Mic, "Shikimori", null, sub = tr("Always-listening wake name, Skydive (any AI), voice", "항상 듣기, Skydive, 음성"), onClick = { go(SettingsDest.WAKE, null) }, anchor = "shikimori")
             }
 
             Section(tr("Safety and data", "보안과 데이터"))

@@ -6,6 +6,7 @@ import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.Service;
+import android.content.Context;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
@@ -137,6 +138,15 @@ public class BubbleService extends Service {
     }
 
     /** Called by the accessibility service when a payment app opens/closes. */
+    public static void start(Context ctx) {
+        try { ctx.startForegroundService(new Intent(ctx, BubbleService.class)); }
+        catch (Exception ignored) { }
+    }
+
+    public static void stop(Context ctx) {
+        ctx.stopService(new Intent(ctx, BubbleService.class));
+    }
+
     public static void setSuppressed(boolean hide) {
         suppressed = hide;
         BubbleService b = instance;
