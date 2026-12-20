@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
     <shortcut android:shortcutId="shikimori_home" android:enabled="true"
-        android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="Shikimori Home"
-        android:shortcutLongLabel="Wake word, bubble, voice and updates">
+        android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/shortcut_home_short"
+        android:shortcutLongLabel="@string/shortcut_home_long">
         <intent android:action="android.intent.action.VIEW"
             android:targetPackage="com.shikimori.agent"
             android:targetClass="com.shikimori.assistant.ShikimoriHomeActivity" />
