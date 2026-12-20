@@ -1,5 +1,5 @@
 [versions]
-fragment = "1.9.1"
+fragment = "1.9.2"
 agp = "9.5.3"
 kotlin = "2.5.0"
 composeBom = "2026.09.00"
@@ -15,7 +15,7 @@ exifinterface = "1.4.2"
 osmdroid = "6.1.20"
 sqliteJdbc = "3.55.0.0"
 playServicesLocation = "21.4.0"
-anthropic = "3.21.0"
+anthropic = "3.24.0"
 aboutlibraries = "15.3.0"
 webrtc = "150.7871.10"
 
