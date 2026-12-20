@@ -198,7 +198,7 @@ public class VoiceActivity extends Activity {
                 if (text == null || text.trim().isEmpty()) return;
                 caption.setText("“" + text.trim() + "”");
                 if (testMode) {
-                    status.setText(WakeWordService.wakePattern(this).matcher(text).find()
+                    status.setText(WakeWordService.wakePattern(VoiceActivity.this).matcher(text).find()
                             ? "✅ Wake phrase heard!"
                             : "Hearing you… (no wake phrase yet)");
                 }
@@ -256,7 +256,7 @@ public class VoiceActivity extends Activity {
         if (text == null || text.trim().isEmpty()) {
             status.setText("Heard nothing that time — say “Hey Tars” again");
         } else {
-            boolean wake = WakeWordService.wakePattern(this).matcher(text).find();
+            boolean wake = WakeWordService.wakePattern(VoiceActivity.this).matcher(text).find();
             caption.setText("“" + text.trim() + "”");
             StringBuilder sb = new StringBuilder(wake
                     ? "✅ Wake phrase matched! The wake word can hear you, senpai."

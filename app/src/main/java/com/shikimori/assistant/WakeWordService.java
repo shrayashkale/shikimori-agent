@@ -290,7 +290,7 @@ public class WakeWordService extends Service {
             if (text == null || text.trim().isEmpty()) return;
             // The moment the wake phrase (or a follow-up command) is
             // heard, the hi-tech overlay pops with live captions.
-            if (wakePattern(this).matcher(text).find()
+            if (wakePattern(WakeWordService.this).matcher(text).find()
                     || System.currentTimeMillis() < awaitingCommandUntil) {
                 VoiceOverlay.showListening(WakeWordService.this, null);
                 VoiceOverlay.updateCaption(text);
@@ -471,7 +471,7 @@ public class WakeWordService extends Service {
         if (text.isEmpty()) return false;
         if (ShikimoriAccessibilityService.isPaymentMode()) return false;
 
-        Matcher m = wakePattern(this).matcher(text);
+        Matcher m = wakePattern(WakeWordService.this).matcher(text);
         if (m.find()) {
             recordHeard(text);
             String command = m.group(2) == null ? "" : m.group(2).trim();
