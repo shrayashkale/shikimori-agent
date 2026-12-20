@@ -10,8 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: 17
@@ -29,7 +29,7 @@ jobs:
           echo "APK=$APK"
           cp "$APK" shikimori-agent-v2.1.apk
           ls -la shikimori-agent-v2.1.apk
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: shikimori-agent-apk
           path: shikimori-agent-v2.1.apk
